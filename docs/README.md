@@ -7,6 +7,9 @@ Welcome to the add-on documentation for AI Mock Interview Coach.
 - [Interview Practice Playbook](INTERVIEW_PLAYBOOK.md) — structure technical, DSA, system-design and behavioural answers; turn feedback into a focused practice plan.
 - [Evaluation Guide](EVALUATION_GUIDE.md) — understand the feedback dimensions, score interpretation and limitations of automated evaluation.
 - [Demo Guide](DEMO_GUIDE.md) — present the product in a concise, repeatable walkthrough.
+- [Adaptive Roadmap Framework](ROADMAP_ENGINE.md) — roadmap structure, prioritization, completion evidence and privacy boundaries.
+- [Roadmap UX Specification](ROADMAP_UX_SPEC.md) — hybrid dark workspace and clean report-surface design direction.
+- [Roadmap Sample Data](../roadmaps/README.md) — example role-based roadmap data, including a Data Analyst fresher track.
 
 ## Repository policies
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, BookOpenCheck, CheckCircle2, Clock3, Target } from "lucide-react";
-import dataAnalyst from "../../roadmaps/data-analyst-fresher.json";
-import businessAnalyst from "../../roadmaps/business-analyst-fresher.json";
+import dataAnalyst from "../../../roadmaps/data-analyst-fresher.json";
+import businessAnalyst from "../../../roadmaps/business-analyst-fresher.json";
 
 type Skill = { id: string; name: string; week: number; tasks: string[]; checkpoint: string };
 type Domain = { id: string; name: string; priority: string; skills: Skill[] };

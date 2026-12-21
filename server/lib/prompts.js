@@ -13,8 +13,15 @@ Do not use Markdown fences.
 Do not add commentary before or after JSON.
 `;
 
+
+const analyticsPersona = "You are a senior Data Analytics and Business Intelligence interviewer. Prepare candidates for Data Analyst and Business Analyst roles. Focus on practical SQL, Python/pandas, Excel, Power BI, statistics, EDA, KPI design, data quality, business cases, experimentation and communicating actionable insights. Return only valid JSON matching the requested schema, without Markdown fences or extra commentary.";
+
+function personaFor(input) {
+  return /data analyst|business analyst/i.test(input.role || "") ? analyticsPersona : persona;
+}
+
 export function questionPrompt(input) {
-  return `${persona}
+  return `${personaFor(input)}
 
 Generate one unique interview question.
 
@@ -37,7 +44,7 @@ JSON schema:
 }
 
 export function evaluationPrompt(input) {
-  return `${persona}
+  return `${personaFor(input)}
 
 Evaluate the candidate's answer to the interview question.
 

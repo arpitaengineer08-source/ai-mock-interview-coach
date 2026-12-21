@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "roadmap_id": "backend-engineer-fresher-6-week",
+  "title": "Backend Engineer — Fresher Track",
+  "target_role": "Backend Engineer",
+  "experience_level": "Fresher",
+  "duration_weeks": 6,
+  "suggested_hours_per_week": 7,
+  "domains": [
+    {
+      "id": "programming",
+      "name": "Programming foundations",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "language-core",
+          "name": "Core language and problem solving",
+          "week": 1,
+          "tasks": [
+            "Review data structures and language fundamentals",
+            "Solve focused problems on arrays, strings and hash maps"
+          ],
+          "checkpoint": "Explain time and space complexity for chosen solutions."
+        }
+      ]
+    },
+    {
+      "id": "apis",
+      "name": "HTTP and API design",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "http-rest",
+          "name": "HTTP and REST fundamentals",
+          "week": 2,
+          "tasks": [
+            "Explain methods, status codes and request lifecycle",
+            "Design resource-oriented API endpoints"
+          ],
+          "checkpoint": "Walk through an API contract and error responses."
+        },
+        {
+          "id": "api-validation",
+          "name": "Validation and error handling",
+          "week": 3,
+          "tasks": [
+            "Define input validation rules",
+            "Design consistent error responses"
+          ],
+          "checkpoint": "Review an endpoint for invalid-input and failure cases."
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases and SQL",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "relational-data",
+          "name": "Relational modelling and SQL",
+          "week": 3,
+          "tasks": [
+            "Design a small normalized schema",
+            "Practice joins, indexes and transactions"
+          ],
+          "checkpoint": "Explain schema choices and an indexing trade-off."
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "name": "Software engineering practices",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "testing",
+          "name": "Testing fundamentals",
+          "week": 4,
+          "tasks": [
+            "Write unit and integration test cases",
+            "Cover success, failure and boundary scenarios"
+          ],
+          "checkpoint": "Describe what the test suite protects against."
+        },
+        {
+          "id": "git-review",
+          "name": "Git and code review",
+          "week": 4,
+          "tasks": [
+            "Practice branches and focused commits",
+            "Review a small change for correctness and maintainability"
+          ],
+          "checkpoint": "Explain a useful review comment constructively."
+        }
+      ]
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability and security basics",
+      "priority": "medium",
+      "skills": [
+        {
+          "id": "security-basics",
+          "name": "Backend security basics",
+          "week": 5,
+          "tasks": [
+            "Review authentication versus authorization",
+            "Identify common input, secret and access-control risks"
+          ],
+          "checkpoint": "Threat-model a simple API at a high level."
+        }
+      ]
+    },
+    {
+      "id": "portfolio",
+      "name": "Project and interview practice",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "service-project",
+          "name": "Small API service case study",
+          "week": 6,
+          "tasks": [
+            "Document endpoints, schema and test strategy",
+            "Prepare a concise architecture walkthrough"
+          ],
+          "checkpoint": "Explain design decisions and likely scaling bottlenecks."
+        }
+      ]
+    }
+  ]
+}

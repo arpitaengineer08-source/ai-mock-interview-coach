@@ -10,6 +10,12 @@ Welcome to the add-on documentation for AI Mock Interview Coach.
 - [Adaptive Roadmap Framework](ROADMAP_ENGINE.md) — roadmap structure, prioritization, completion evidence and privacy boundaries.
 - [Roadmap UX Specification](ROADMAP_UX_SPEC.md) — hybrid dark workspace and clean report-surface design direction.
 - [Roadmap Sample Data](../roadmaps/README.md) — example role-based roadmap data, including a Data Analyst fresher track.
+- [Interview Intelligence Dashboard](INTERVIEW_INTELLIGENCE_DASHBOARD.md) — metric definitions, explainable insights, history and export guardrails.
+- [Voice Interview Mode](VOICE_INTERVIEW_MODE.md) — spoken interview flow, accessibility, consent and recording lifecycle.
+- [Coding Interview Arena](CODING_INTERVIEW_ARENA.md) — coding practice workflow and secure execution requirements.
+- [Personal Interview Roadmap](PERSONAL_INTERVIEW_ROADMAP.md) — role-based planning, progress states and evidence-driven recommendations.
+- [Add-on Ecosystem Architecture](ADDON_ECOSYSTEM_ARCHITECTURE.md) — shared domain objects, module boundaries and delivery sequence.
+- [Add-on Acceptance Tests](ADDON_ACCEPTANCE_TESTS.md) — readiness checklist for all four modules.
 
 ## Repository policies
 

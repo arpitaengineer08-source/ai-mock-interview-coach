@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "roadmap_id": "business-analyst-fresher-6-week",
+  "title": "Business Analyst — Fresher Track",
+  "target_role": "Business Analyst",
+  "experience_level": "Fresher",
+  "duration_weeks": 6,
+  "suggested_hours_per_week": 5,
+  "domains": [
+    {
+      "id": "business-problem",
+      "name": "Problem framing",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "problem-definition",
+          "name": "Problem statements and objectives",
+          "week": 1,
+          "tasks": [
+            "Turn a vague request into a clear problem statement",
+            "Define measurable business objectives"
+          ],
+          "checkpoint": "Present a concise problem brief with success criteria."
+        },
+        {
+          "id": "stakeholders",
+          "name": "Stakeholder analysis",
+          "week": 1,
+          "tasks": [
+            "Map stakeholders and their needs",
+            "Identify assumptions and conflicting priorities"
+          ],
+          "checkpoint": "Explain how you would resolve a requirement conflict."
+        }
+      ]
+    },
+    {
+      "id": "requirements",
+      "name": "Requirements analysis",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "elicitation",
+          "name": "Requirements elicitation",
+          "week": 2,
+          "tasks": [
+            "Draft interview questions for a stakeholder",
+            "Separate functional and non-functional requirements"
+          ],
+          "checkpoint": "Run a short mock requirement-gathering conversation."
+        },
+        {
+          "id": "user-stories",
+          "name": "User stories and acceptance criteria",
+          "week": 3,
+          "tasks": [
+            "Write user stories with clear acceptance criteria",
+            "Identify edge cases and dependencies"
+          ],
+          "checkpoint": "Review a story for ambiguity and testability."
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "Data and SQL",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "sql-foundations",
+          "name": "SQL for business questions",
+          "week": 3,
+          "tasks": [
+            "Practice filtering, joins, grouping and CTEs",
+            "Calculate business metrics from sample tables"
+          ],
+          "checkpoint": "Explain a query and validate its output."
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "Business analysis",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "kpi-analysis",
+          "name": "KPI definition and analysis",
+          "week": 4,
+          "tasks": [
+            "Define leading and lagging indicators",
+            "Investigate a metric movement with supporting evidence"
+          ],
+          "checkpoint": "Present a root-cause analysis without overstating causality."
+        },
+        {
+          "id": "process-mapping",
+          "name": "Process mapping",
+          "week": 4,
+          "tasks": [
+            "Map an as-is workflow",
+            "Identify bottlenecks and propose a to-be process"
+          ],
+          "checkpoint": "Walk through the process improvement rationale."
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Documentation and BI tools",
+      "priority": "medium",
+      "skills": [
+        {
+          "id": "dashboard",
+          "name": "Dashboard storytelling",
+          "week": 5,
+          "tasks": [
+            "Build a small KPI dashboard",
+            "Write a short insight and recommendation for each key view"
+          ],
+          "checkpoint": "Present the dashboard to a non-technical stakeholder."
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "name": "Portfolio and interview practice",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "case-study",
+          "name": "Business case study",
+          "week": 6,
+          "tasks": [
+            "Create a case study with problem, analysis and recommendation",
+            "Prepare examples of collaboration and prioritization"
+          ],
+          "checkpoint": "Complete a timed business case and behavioural mock interview."
+        }
+      ]
+    }
+  ]
+}

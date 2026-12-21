@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "roadmap_id": "data-scientist-fresher-6-week",
+  "title": "Data Scientist — Fresher Track",
+  "target_role": "Data Scientist",
+  "experience_level": "Fresher",
+  "duration_weeks": 6,
+  "suggested_hours_per_week": 7,
+  "domains": [
+    {
+      "id": "python",
+      "name": "Python for data science",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "python-data-wrangling",
+          "name": "Data wrangling with pandas",
+          "week": 1,
+          "tasks": [
+            "Clean a messy tabular dataset",
+            "Handle missing values and data types"
+          ],
+          "checkpoint": "Explain the cleaning decisions and their impact."
+        },
+        {
+          "id": "python-visualization",
+          "name": "Exploratory visualization",
+          "week": 2,
+          "tasks": [
+            "Create distribution and relationship plots",
+            "Write five evidence-based observations"
+          ],
+          "checkpoint": "Present a concise EDA summary."
+        }
+      ]
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics and experimentation",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "descriptive-inference",
+          "name": "Descriptive and inferential statistics",
+          "week": 2,
+          "tasks": [
+            "Review distributions and sampling",
+            "Choose and interpret a suitable hypothesis test"
+          ],
+          "checkpoint": "Explain p-values, confidence intervals and practical significance."
+        },
+        {
+          "id": "experimentation",
+          "name": "A/B testing fundamentals",
+          "week": 3,
+          "tasks": [
+            "Define a measurable experiment",
+            "Identify metric, sample and validity risks"
+          ],
+          "checkpoint": "Defend an experiment design in a mock interview."
+        }
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "name": "Machine learning",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "supervised-learning",
+          "name": "Supervised learning workflow",
+          "week": 3,
+          "tasks": [
+            "Build classification and regression baselines",
+            "Compare models with suitable metrics"
+          ],
+          "checkpoint": "Explain model choice and metric trade-offs."
+        },
+        {
+          "id": "validation",
+          "name": "Validation and leakage prevention",
+          "week": 4,
+          "tasks": [
+            "Use train/validation/test splits appropriately",
+            "Demonstrate cross-validation and leakage checks"
+          ],
+          "checkpoint": "Diagnose a flawed validation setup."
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL and data access",
+      "priority": "medium",
+      "skills": [
+        {
+          "id": "sql-analytics",
+          "name": "Analytical SQL",
+          "week": 4,
+          "tasks": [
+            "Practice joins, CTEs and window functions",
+            "Answer business questions from relational data"
+          ],
+          "checkpoint": "Solve a timed SQL exercise and explain the query."
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "name": "Model communication and deployment",
+      "priority": "medium",
+      "skills": [
+        {
+          "id": "model-communication",
+          "name": "Model interpretation and communication",
+          "week": 5,
+          "tasks": [
+            "Explain feature importance and limitations",
+            "Write a short model card"
+          ],
+          "checkpoint": "Communicate a model result to a non-technical audience."
+        }
+      ]
+    },
+    {
+      "id": "portfolio",
+      "name": "Portfolio and interview practice",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "end-to-end-project",
+          "name": "End-to-end ML case study",
+          "week": 6,
+          "tasks": [
+            "Document problem, data, baseline and evaluation",
+            "Prepare a reproducible project walkthrough"
+          ],
+          "checkpoint": "Deliver a five-minute project explanation and answer follow-ups."
+        }
+      ]
+    }
+  ]
+}

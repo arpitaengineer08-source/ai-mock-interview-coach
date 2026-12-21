@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "roadmap_id": "data-analyst-fresher",
+  "title": "Data Analyst — Fresher Track",
+  "description": "A sample 6-week practice path for entry-level data analyst interviews. Adjust the pace and task order to match your own experience.",
+  "target_role": "Data Analyst",
+  "experience_level": "Fresher",
+  "duration_weeks": 6,
+  "weekly_time_budget_hours": 6,
+  "disclaimer": "This is a learning plan, not a hiring-readiness score or guarantee of employment.",
+  "domains": [
+    {
+      "id": "sql",
+      "name": "SQL",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "sql-fundamentals",
+          "name": "SELECT, filtering, sorting and aggregation",
+          "week": 1,
+          "tasks": [
+            "Practise SELECT, WHERE, ORDER BY, GROUP BY and HAVING.",
+            "Write 10 short queries using a sample business dataset.",
+            "Explain the difference between WHERE and HAVING without notes."
+          ],
+          "checkpoint": "Answer a business question using grouped aggregates and explain the result."
+        },
+        {
+          "id": "sql-joins",
+          "name": "Joins and relational reasoning",
+          "week": 2,
+          "tasks": [
+            "Practise INNER, LEFT and self joins.",
+            "Draw the expected row behaviour before running each join.",
+            "Explain duplicate rows and NULL behaviour in joins."
+          ],
+          "checkpoint": "Combine customer and order data and explain missing matches."
+        },
+        {
+          "id": "sql-window",
+          "name": "CTEs and window functions",
+          "week": 3,
+          "tasks": [
+            "Practise ROW_NUMBER, RANK, DENSE_RANK and running totals.",
+            "Use PARTITION BY and ORDER BY in at least five queries.",
+            "Solve one top-N-per-group problem."
+          ],
+          "checkpoint": "Write a query to find each customer's latest order and explain the logic."
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python for analysis",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "python-pandas",
+          "name": "Python, pandas and data cleaning",
+          "week": 2,
+          "tasks": [
+            "Review lists, dictionaries, functions and comprehensions.",
+            "Practise missing-value handling, duplicates, type conversion and merges in pandas.",
+            "Create a short notebook documenting cleaning decisions."
+          ],
+          "checkpoint": "Clean a messy dataset and justify each transformation."
+        }
+      ]
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics and analytical reasoning",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "stats-core",
+          "name": "Descriptive statistics and probability",
+          "week": 3,
+          "tasks": [
+            "Review mean, median, variance, standard deviation and percentiles.",
+            "Explain correlation versus causation with an example.",
+            "Practise interpreting distributions and outliers."
+          ],
+          "checkpoint": "Summarize a dataset and explain which statistic best represents it."
+        },
+        {
+          "id": "experimentation",
+          "name": "Hypothesis testing and A/B testing basics",
+          "week": 4,
+          "tasks": [
+            "Understand null and alternative hypotheses, p-values and confidence intervals.",
+            "Practise framing a measurable product experiment.",
+            "Explain why statistical significance is not the same as business significance."
+          ],
+          "checkpoint": "Describe how you would evaluate an A/B test and communicate uncertainty."
+        }
+      ]
+    },
+    {
+      "id": "bi",
+      "name": "Business intelligence and visualization",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "dashboard-design",
+          "name": "Power BI, KPI design and dashboard storytelling",
+          "week": 4,
+          "tasks": [
+            "Review dimensions, measures, relationships and basic DAX.",
+            "Build a one-page dashboard around a clear business question.",
+            "Write three insights and two actionable recommendations."
+          ],
+          "checkpoint": "Present the dashboard in two minutes and defend the KPI choices."
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business communication and projects",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "case-thinking",
+          "name": "Metric definition and business problem solving",
+          "week": 5,
+          "tasks": [
+            "Practise diagnosing a change in revenue, retention or conversion.",
+            "Clarify metric definitions, segments and time windows before analysis.",
+            "Separate observations, hypotheses and recommendations."
+          ],
+          "checkpoint": "Explain how you would investigate a sudden drop in weekly active users."
+        },
+        {
+          "id": "project-story",
+          "name": "Project and behavioural storytelling",
+          "week": 5,
+          "tasks": [
+            "Prepare a STAR story for teamwork, ownership and a challenge.",
+            "Prepare a two-minute walkthrough of one analytics project.",
+            "Explain your own contribution, decisions, validation and limitations."
+          ],
+          "checkpoint": "Present a project clearly and answer two follow-up questions."
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "name": "Mock interview and revision",
+      "priority": "high",
+      "skills": [
+        {
+          "id": "mixed-mock",
+          "name": "Timed mixed interview practice",
+          "week": 6,
+          "tasks": [
+            "Complete two SQL questions under a time limit.",
+            "Complete one analytics case and one project discussion.",
+            "Review recurring feedback and choose the next three topics."
+          ],
+          "checkpoint": "Complete a mixed mock session and write a short reflection."
+        }
+      ]
+    }
+  ]
+}

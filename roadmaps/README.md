@@ -23,3 +23,7 @@ This folder contains example roadmap data for future InterviewOS experiences.
 The sample intentionally does not include learner progress, personal data, generated scores or answer transcripts. A future implementation should define progress states separately and should not persist sensitive answer content by default.
 
 These JSON files are examples, not an active API contract. Validate and version any schema before wiring it into the application.
+
+## Validation
+
+The static roadmap examples are described by [`schemas/roadmap.schema.json`](../schemas/roadmap.schema.json). Validate sample files against JSON Schema Draft 2020-12 before using them in an implementation. This schema documents the current sample format; it is not a versioned runtime API contract.

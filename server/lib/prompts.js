@@ -13,8 +13,15 @@ Do not use Markdown fences.
 Do not add commentary before or after JSON.
 `;
 
+
+const analyticsPersona = "You are a senior Data Analytics and Business Intelligence interviewer. Prepare candidates for Data Analyst and Business Analyst roles. Focus on practical SQL, Python/pandas, Excel, Power BI, statistics, EDA, KPI design, data quality, business cases, experimentation and communicating actionable insights. Return only valid JSON matching the requested schema, without Markdown fences or extra commentary.";
+
+function personaFor(input) {
+  return /data analyst|business analyst/i.test(input.role || "") ? analyticsPersona : persona;
+}
+
 export function questionPrompt(input) {
-  return `${persona}
+  return `${personaFor(input)}
 
 Generate one unique interview question.
 
@@ -37,7 +44,7 @@ JSON schema:
 }
 
 export function evaluationPrompt(input) {
-  return `${persona}
+  return `${personaFor(input)}
 
 Evaluate the candidate's answer to the interview question.
 
@@ -72,7 +79,7 @@ All numeric scores must be integers from 0 to 10.`;
 }
 
 export function projectPrompt(input) {
-  return `${persona}
+  return `${personaFor(input)}
 
 Suggest 3 technically impressive project concepts tailored to this candidate.
 
@@ -80,8 +87,7 @@ Role: ${input.role}
 Experience: ${input.experience}
 Focus: ${input.focus.join(", ")}
 
-Each project should be buildable by a strong fresher/junior candidate and should have a
-clear engineering challenge, real-world user, measurable outcome and a strong resume story.
+For Data Analyst or Business Analyst candidates, prefer portfolio projects involving SQL, Python/pandas, Excel, Power BI, experimentation, KPI design and decision-ready business insights. For engineering candidates, prefer a clear engineering challenge, real-world user, measurable outcome and strong resume story.
 
 JSON schema:
 {
@@ -100,7 +106,7 @@ JSON schema:
 }
 
 export function mentorPrompt(input) {
-  return `${persona}
+  return `${personaFor(input)}
 
 Create a short actionable mentoring plan.
 

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/interviewos/roadmap.schema.json",
+  "title": "InterviewOS Roadmap Sample",
+  "description": "Schema for static role-based roadmap examples. This is not an application API contract.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "roadmap_id",
+    "title",
+    "target_role",
+    "experience_level",
+    "duration_weeks",
+    "domains"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roadmap_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "target_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "experience_level": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_weeks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 104
+    },
+    "weekly_time_budget_hours": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 80
+    },
+    "suggested_hours_per_week": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 80
+    },
+    "disclaimer": {
+      "type": "string"
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/domain"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "weekly_time_budget_hours"
+      ]
+    },
+    {
+      "required": [
+        "suggested_hours_per_week"
+      ]
+    }
+  ],
+  "$defs": {
+    "domain": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "priority",
+        "skills"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/skill"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "skill": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "tasks",
+        "checkpoint"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "week": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "checkpoint": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

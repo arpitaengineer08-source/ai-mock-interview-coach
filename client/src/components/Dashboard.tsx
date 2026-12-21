@@ -7,9 +7,10 @@ type Props = {
   setSetup: (next: Setup) => void;
   onStart: () => void;
   onProjects: () => void;
+  onRoadmap: () => void;
 };
 
-export function Dashboard({ setup, setSetup, onStart, onProjects }: Props) {
+export function Dashboard({ setup, setSetup, onStart, onProjects, onRoadmap }: Props) {
   return (
     <div>
       <div className="mb-8">
@@ -50,13 +51,13 @@ export function Dashboard({ setup, setSetup, onStart, onProjects }: Props) {
             <p className="text-sm font-semibold text-cyan-400">BUILD SOMETHING REAL</p>
             <h2 className="mt-2 text-2xl font-bold text-white">Turn preparation into a portfolio signal.</h2>
             <p className="mt-3 text-sm leading-6 text-slate-400">
-              Generate ideas around AI agents, RAG, automation, developer tools and SaaS.
-              Each idea is framed around a real problem, architecture and measurable engineering impact.
+              Generate ideas around your selected role, with practical features, architecture and a strong resume story.
             </p>
           </div>
-          <button className="btn-secondary mt-6 w-full" onClick={onProjects}>
-            Generate project ideas
-          </button>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <button className="btn-secondary w-full" onClick={onProjects}>Generate project ideas</button>
+            <button className="btn-primary w-full" onClick={onRoadmap}>Open learning roadmap</button>
+          </div>
         </div>
       </div>
     </div>

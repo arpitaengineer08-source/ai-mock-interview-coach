@@ -22,7 +22,8 @@ function wantedTags(input) {
   for (const raw of focus) {
     const f = String(raw).toLowerCase();
     if (/dsa|algorithm|data structure|coding|leetcode/.test(f)) add("dsa");
-    if (/backend|api|database|dbms|sql|server/.test(f)) add("backend");
+    if (/backend|api|database|dbms|server/.test(f)) add("backend");
+    if (/sql|python|excel|power bi|statistics|eda|business case|analytics/.test(f)) add("analytics");
     if (/frontend|front-end|react|ui|web/.test(f)) add("frontend");
     if (/full[- ]?stack/.test(f)) add("fullstack", "frontend", "backend");
     if (/\bai\b|ml|machine learning|llm|genai|rag|agent|nlp|data science/.test(f)) add("ai");
@@ -34,7 +35,8 @@ function wantedTags(input) {
   if (/front/.test(role)) add("frontend");
   if (/back/.test(role)) add("backend");
   if (/full[- ]?stack/.test(role)) add("fullstack", "frontend", "backend");
-  if (/\bai\b|ml|machine|data|llm/.test(role)) add("ai");
+  if (/\bai\b|ml|machine|llm/.test(role)) add("ai");
+  if (/data analyst|business analyst/.test(role)) add("analytics");
   return tags;
 }
 
@@ -277,6 +279,7 @@ function questionKind(q) {
   if (!q) return "design";
   if (q.tags.includes("behavioural")) return "behavioural";
   if (q.tags.includes("dsa")) return "dsa";
+  if (q.tags.includes("analytics")) return "analytics";
   return "design";
 }
 
@@ -394,6 +397,7 @@ export function fallbackEvaluation(input) {
   if (kind !== "behavioural" && (a.listLines >= 3 || a.hasSequence)) strengths.push("Your answer follows a clear step-by-step structure.");
   if (kind === "behavioural" && structure >= 8) strengths.push("Your story has a clear Situation, Task, Action and Result.");
   if (kind === "dsa" && a.hasComplexity) strengths.push("You stated the time and space complexity.");
+  if (kind === "analytics" && /recommend|insight|business impact|kpi/i.test(a.text)) strengths.push("You connected the analysis to a business insight or recommendation.");
   if (kind === "design" && a.hasPipeline) strengths.push("You summarised the flow end to end, which makes the design easy to follow.");
   if (kind === "design" && a.hasEdge && covered.length) strengths.push("You addressed risks such as isolation, failures or leakage.");
   if (!strengths.length) strengths.push("You attempted a direct answer.");
@@ -405,6 +409,11 @@ export function fallbackEvaluation(input) {
     if (!a.star.action) improvements.push("Describe the concrete actions you took, using 'I' rather than 'we'.");
     if (!a.star.result) improvements.push("Finish with a measurable result or clear outcome.");
     if (!a.star.reflection) improvements.push("Close with what you learned and what you would do differently.");
+  } else if (kind === "analytics") {
+    if (!/metric|kpi|business question|objective/i.test(a.text)) improvements.push("Define the business question and success metric before analysing.");
+    if (!/missing|null|duplicate|validat|quality/i.test(a.text)) improvements.push("Mention data-quality checks, including missing values and duplicates.");
+    if (!/recommend|insight|decision|impact|next step/i.test(a.text)) improvements.push("Translate findings into a clear business recommendation.");
+    if (!/segment|trend|compare|cohort|distribution/i.test(a.text)) improvements.push("Add segmentation or comparison to make the analysis more informative.");
   } else if (kind === "dsa") {
     if (!a.hasAlternative) improvements.push("Start with the brute-force idea, then explain why your approach is better.");
     if (!a.hasComplexity) improvements.push("State the time and space complexity of your solution.");

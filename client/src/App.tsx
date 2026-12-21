@@ -4,9 +4,10 @@ import { ConnectionBanner } from "./components/ConnectionBanner";
 import { Dashboard } from "./components/Dashboard";
 import { InterviewSession } from "./components/InterviewSession";
 import { ProjectsView } from "./components/ProjectsView";
+import { RoadmapView } from "./components/RoadmapView";
 import type { Setup } from "./types";
 
-type View = "dashboard" | "interview" | "projects";
+type View = "dashboard" | "interview" | "projects" | "roadmap";
 
 const initialSetup: Setup = {
   role: "Software Engineer",
@@ -35,6 +36,7 @@ export default function App() {
           <nav className="hidden items-center gap-2 md:flex">
             <button className={`btn-secondary py-2 text-sm ${view === "dashboard" ? "border-indigo-500/50 text-white" : ""}`} onClick={() => setView("dashboard")}>Dashboard</button>
             <button className={`btn-secondary py-2 text-sm ${view === "projects" ? "border-indigo-500/50 text-white" : ""}`} onClick={() => setView("projects")}>Project Lab</button>
+            <button className={`btn-secondary py-2 text-sm ${view === "roadmap" ? "border-indigo-500/50 text-white" : ""}`} onClick={() => setView("roadmap")}>Roadmap</button>
             <a className="btn-secondary py-2 text-sm" href="https://github.com" target="_blank" rel="noreferrer"><Github className="mr-2 h-4 w-4" /> Code</a>
           </nav>
 
@@ -48,6 +50,7 @@ export default function App() {
             <div className="grid gap-2">
               <button className="btn-secondary" onClick={() => { setView("dashboard"); setMobileOpen(false); }}>Dashboard</button>
               <button className="btn-secondary" onClick={() => { setView("projects"); setMobileOpen(false); }}>Project Lab</button>
+              <button className="btn-secondary" onClick={() => { setView("roadmap"); setMobileOpen(false); }}>Roadmap</button>
             </div>
           </div>
         )}
@@ -62,12 +65,14 @@ export default function App() {
             setSetup={setSetup}
             onStart={() => setView("interview")}
             onProjects={() => setView("projects")}
+            onRoadmap={() => setView("roadmap")}
           />
         )}
 
         {view === "interview" && <InterviewSession setup={setup} onExit={() => setView("dashboard")} />}
 
         {view === "projects" && <ProjectsView setup={setup} onExit={() => setView("dashboard")} />}
+        {view === "roadmap" && <RoadmapView role={setup.role} onExit={() => setView("dashboard")} />}
       </main>
 
       <footer className="mx-auto max-w-7xl px-4 pb-8 text-xs text-slate-600 md:px-6">

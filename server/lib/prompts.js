@@ -79,7 +79,7 @@ All numeric scores must be integers from 0 to 10.`;
 }
 
 export function projectPrompt(input) {
-  return `${persona}
+  return `${personaFor(input)}
 
 Suggest 3 technically impressive project concepts tailored to this candidate.
 
@@ -87,8 +87,7 @@ Role: ${input.role}
 Experience: ${input.experience}
 Focus: ${input.focus.join(", ")}
 
-Each project should be buildable by a strong fresher/junior candidate and should have a
-clear engineering challenge, real-world user, measurable outcome and a strong resume story.
+For Data Analyst or Business Analyst candidates, prefer portfolio projects involving SQL, Python/pandas, Excel, Power BI, experimentation, KPI design and decision-ready business insights. For engineering candidates, prefer a clear engineering challenge, real-world user, measurable outcome and strong resume story.
 
 JSON schema:
 {
@@ -107,7 +106,7 @@ JSON schema:
 }
 
 export function mentorPrompt(input) {
-  return `${persona}
+  return `${personaFor(input)}
 
 Create a short actionable mentoring plan.
 

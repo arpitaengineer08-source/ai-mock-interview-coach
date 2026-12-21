@@ -406,6 +406,83 @@ export const QUESTIONS = [
     outline: ["Define a transaction with a bank-transfer example.", "Explain A, C, I, D one by one.", "Isolation levels: read uncommitted, read committed, repeatable read, serializable.", "Anomalies each level prevents: dirty, non-repeatable, phantom reads.", "Implementation (locks, MVCC) and the performance trade-off; contrast with NoSQL/BASE."]
   },
 
+
+  /* -------------------------- DATA ANALYTICS -------------------------- */
+  {
+    question: "Write a SQL query to find the top 5 customers by total revenue over the last 90 days, using customers and orders tables.",
+    category: "Data Analytics / SQL", difficulty: "Medium", tags: ["analytics"],
+    whyItMatters: "Tests joins, date filtering, aggregation and business-focused SQL.",
+    whatGoodLooksLike: ["Joins on the customer key", "Filters the rolling 90-day period", "Groups, sums and sorts revenue"],
+    followUp: "How would you include customers who have no orders?",
+    concepts: [
+      k("join", /join|customer_id|foreign key/i, "Join customers and orders using the customer key.", 1.5),
+      k("date filter", /90 day|interval|current_date|dateadd|date_sub|between|datediff/i, "Filter orders to the last 90 days.", 1.5),
+      k("aggregation", /sum\s*\(|group by|aggregate|total revenue/i, "Use SUM and GROUP BY to calculate customer revenue.", 1.5),
+      k("sorting and limit", /order by|desc|limit 5|top 5|fetch first/i, "Sort revenue descending and return five customers."),
+      k("data quality", /null|coalesce|distinct|duplicate|no orders|left join/i, "Consider nulls, duplicate orders and customers without orders.")
+    ],
+    outline: ["Clarify the revenue definition and date column.", "Join customers to orders on the customer key.", "Filter to the last 90 days.", "Group by customer and calculate SUM(revenue).", "Sort descending, limit to five and explain null handling."]
+  },
+  {
+    question: "A pandas dataset contains missing values, duplicate rows and inconsistent category labels. How would you clean and validate it?",
+    category: "Data Analytics / Python", difficulty: "Medium", tags: ["analytics"],
+    whyItMatters: "Tests practical data-cleaning decisions and pandas workflow.",
+    whatGoodLooksLike: ["Profiles missingness and duplicates", "Standardises types and category values", "Validates the cleaned dataset"],
+    followUp: "How would you decide whether to impute or remove missing values?",
+    concepts: [
+      k("profiling", /info\(\)|describe\(\)|isna|isnull|value_counts|missing|profile/i, "Inspect data types, distributions and missing-value patterns.", 1.5),
+      k("duplicates", /duplicated|drop_duplicates|duplicate/i, "Identify duplicates using an appropriate business key."),
+      k("missing values", /fillna|dropna|imput|median|mean|mode|missing/i, "Choose context-aware imputation or removal.", 1.5),
+      k("standardisation", /strip|lower|upper|replace|map|astype|to_datetime|normalis/i, "Standardise labels, data types and dates.", 1.5),
+      k("validation", /assert|validate|row count|quality check|range check|before and after/i, "Validate row counts, ranges and quality after cleaning.")
+    ],
+    outline: ["Inspect schema, distributions and missingness.", "Identify duplicates using the correct business key.", "Choose context-aware missing-value treatment.", "Standardise labels, types and dates.", "Validate the cleaned dataset and document changes."]
+  },
+  {
+    question: "Monthly revenue increased by 20%, but the number of orders decreased by 10%. How would you investigate this business change?",
+    category: "Data Analytics / Business Case", difficulty: "Medium", tags: ["analytics"],
+    whyItMatters: "Tests metric interpretation, segmentation and business reasoning.",
+    whatGoodLooksLike: ["Checks average order value and revenue definition", "Segments by product, channel and customer type", "Investigates pricing, mix and data quality"],
+    followUp: "Which additional metric would you present to leadership?",
+    concepts: [
+      k("average order value", /average order value|\baov\b|revenue per order|basket size/i, "Calculate average order value to understand the divergence.", 1.5),
+      k("segmentation", /segment|product|category|channel|region|customer cohort/i, "Break down the change by product, channel and customer segment.", 1.5),
+      k("pricing and mix", /price|pricing|premium|mix|discount|upsell|quantity/i, "Investigate pricing, product mix, discounts and units per order."),
+      k("time comparison", /month over month|year over year|season|trend|baseline|historical/i, "Compare with historical trends and account for seasonality."),
+      k("data validation", /data quality|tracking|missing|duplicate|refund|cancel/i, "Check tracking changes, refunds, cancellations and source data.")
+    ],
+    outline: ["Verify metric definitions and comparison period.", "Calculate average order value and units per order.", "Segment by product, channel, geography and customer cohort.", "Investigate pricing, mix, discounts and seasonality.", "Validate source data and recommend follow-up metrics."]
+  },
+  {
+    question: "You need to build a Power BI dashboard for an e-commerce business. Which KPIs would you include and how would you design it?",
+    category: "Data Analytics / Power BI", difficulty: "Medium", tags: ["analytics"],
+    whyItMatters: "Tests KPI selection, data modelling and dashboard storytelling.",
+    whatGoodLooksLike: ["Selects KPIs tied to business goals", "Explains data model, filters and drill-downs", "Considers DAX and refresh reliability"],
+    followUp: "How would you prevent misleading comparisons between reporting periods?",
+    concepts: [
+      k("business KPIs", /revenue|orders|conversion|aov|average order|retention|churn|customer acquisition/i, "Choose relevant KPIs such as revenue, orders, conversion and retention.", 1.5),
+      k("data model", /star schema|fact table|dimension|relationship|model/i, "Use a clear fact-and-dimension model.", 1.5),
+      k("visual design", /visual|chart|slicer|filter|drill.?down|dashboard layout/i, "Use readable visuals, useful slicers and drill-downs."),
+      k("DAX", /dax|measure|calculate|filter context|time intelligence/i, "Use measures and DAX for consistent KPI calculations."),
+      k("refresh and validation", /refresh|gateway|validate|reconcile|data quality/i, "Plan refresh reliability and reconcile figures against source data.")
+    ],
+    outline: ["Clarify the audience and decisions the dashboard supports.", "Define KPI formulas and reporting grain.", "Build a fact/dimension data model.", "Design overview, trend and drill-down pages with DAX measures.", "Validate totals and configure refresh."]
+  },
+  {
+    question: "An experiment shows a 4% increase in checkout conversion. How would you decide whether the result is statistically and practically significant?",
+    category: "Data Analytics / Statistics", difficulty: "Hard", tags: ["analytics"],
+    whyItMatters: "Tests statistical reasoning and business interpretation.",
+    whatGoodLooksLike: ["Defines hypotheses and primary metric", "Considers sample size and uncertainty", "Evaluates practical impact and experiment validity"],
+    followUp: "What would you do if the result is not statistically significant?",
+    concepts: [
+      k("hypotheses", /null hypothesis|alternative hypothesis|\bh0\b|\bh1\b|hypothes/i, "Define null and alternative hypotheses.", 1.5),
+      k("sample and randomisation", /sample size|randomi[sz]|control group|treatment group|power/i, "Check sample size, power and random assignment.", 1.5),
+      k("statistical inference", /p[- ]value|confidence interval|significance level|alpha|statistically significant/i, "Interpret p-values or confidence intervals appropriately.", 1.5),
+      k("bias and validity", /bias|confound|seasonality|novelty effect|sample ratio|guardrail/i, "Check experiment validity, bias and guardrail metrics."),
+      k("practical impact", /practical|business impact|revenue|cost|absolute|relative|effect size/i, "Evaluate effect size and business impact, not only significance.")
+    ],
+    outline: ["Define the primary metric and hypotheses.", "Check randomisation, sample size and duration.", "Estimate effect size and confidence interval.", "Evaluate significance and experiment validity.", "Assess business impact and guardrail metrics."]
+  },
   /* --------------------------- BEHAVIOURAL ------------------------ */
   {
     question: "Tell me about a challenging project you worked on. What was your role, what went wrong, and what did you learn?",

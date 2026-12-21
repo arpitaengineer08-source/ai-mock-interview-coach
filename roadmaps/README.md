@@ -5,6 +5,9 @@ This folder contains example roadmap data for future InterviewOS experiences.
 ## Available tracks
 
 - [Data Analyst — Fresher](data-analyst-fresher.json): a sample six-week entry-level analytics interview practice plan.
+- [Data Scientist — Fresher](data-scientist-fresher.json): a sample six-week ML and statistics practice plan.
+- [Business Analyst — Fresher](business-analyst-fresher.json): a sample six-week requirements and business analysis plan.
+- [Backend Engineer — Fresher](backend-engineer-fresher.json): a sample six-week backend engineering practice plan.
 
 ## Data conventions
 

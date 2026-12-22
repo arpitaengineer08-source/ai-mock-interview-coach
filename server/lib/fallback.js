@@ -22,6 +22,7 @@ function wantedTags(input) {
   for (const raw of focus) {
     const f = String(raw).toLowerCase();
     if (/dsa|algorithm|data structure|coding|leetcode/.test(f)) add("dsa");
+    if (/data analyst|business analyst|analytics|\bbi\b|pandas|excel|power bi|tableau|statistics|eda/.test(f)) add("analytics");
     if (/backend|api|database|dbms|sql|server/.test(f)) add("backend");
     if (/frontend|front-end|react|ui|web/.test(f)) add("frontend");
     if (/full[- ]?stack/.test(f)) add("fullstack", "frontend", "backend");
@@ -34,7 +35,8 @@ function wantedTags(input) {
   if (/front/.test(role)) add("frontend");
   if (/back/.test(role)) add("backend");
   if (/full[- ]?stack/.test(role)) add("fullstack", "frontend", "backend");
-  if (/\bai\b|ml|machine|data|llm/.test(role)) add("ai");
+  if (/data analyst|business analyst|bi analyst|analytics/.test(role)) add("analytics");
+  else if (/\bai\b|ml|machine|llm/.test(role)) add("ai");
   return tags;
 }
 

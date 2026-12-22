@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Aperture, ArrowLeft, Camera, CameraOff, Loader2, Mic, MicOff,
-  Send, Sparkles, Volume2, VolumeX, X
+  Clock3, MessageCircleQuestion, Send, Sparkles, Volume2, VolumeX, X
 } from "lucide-react";
 import type { Evaluation, Question, Setup } from "../types";
 import { api } from "../lib/api";
@@ -48,8 +48,16 @@ export function InterviewSession({ setup, onExit }: Props) {
   const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
   const [cameraError, setCameraError] = useState("");
   const [snapshot, setSnapshot] = useState("");
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [followUpCount, setFollowUpCount] = useState(0);
+  const [isFollowUp, setIsFollowUp] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setElapsedSeconds((seconds) => seconds + 1), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     if (videoRef.current && cameraStream) {
@@ -71,6 +79,8 @@ export function InterviewSession({ setup, onExit }: Props) {
     setEvaluation(null);
     setAnswer("");
     setSnapshot("");
+    setFollowUpCount(0);
+    setIsFollowUp(false);
     setError("");
     try {
       const q = await api.nextQuestion(setup, previousQuestions);
@@ -199,6 +209,36 @@ export function InterviewSession({ setup, onExit }: Props) {
     setCameraError("");
   }
 
+  function askFollowUp() {
+    if (!evaluation?.followUpQuestion?.trim() || !question || followUpCount >= 2) return;
+    const nextQuestion = evaluation.followUpQuestion.trim();
+    const followUpTurn: Question = {
+      ...question,
+      question: nextQuestion,
+      category: `Follow-up · ${question.category}`,
+      whyItMatters: "The interviewer is probing the reasoning behind your previous answer.",
+      whatGoodLooksLike: [],
+      followUp: ""
+    };
+    setQuestion(followUpTurn);
+    setPreviousQuestions((previous) => [...previous, nextQuestion]);
+    setFollowUpCount((count) => count + 1);
+    setIsFollowUp(true);
+    setEvaluation(null);
+    setAnswer("");
+    setVoiceError("");
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(nextQuestion);
+      utterance.lang = "en-IN";
+      utterance.rate = 0.95;
+      utterance.onend = () => setSpeaking(false);
+      utterance.onerror = () => setSpeaking(false);
+      setSpeaking(true);
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
   async function submit() {
     if (!question || !answer.trim()) return;
     if (listening) {
@@ -216,6 +256,8 @@ export function InterviewSession({ setup, onExit }: Props) {
     }
   }
 
+  const timerLabel = `${String(Math.floor(elapsedSeconds / 60)).padStart(2, "0")}:${String(elapsedSeconds % 60).padStart(2, "0")}`;
+
   return (
     <div>
       <button className="mb-5 inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white" onClick={onExit}>
@@ -227,11 +269,16 @@ export function InterviewSession({ setup, onExit }: Props) {
           <p className="text-xs font-semibold uppercase tracking-wider text-indigo-400">{setup.role} · {setup.experience}</p>
           <h1 className="mt-1 text-2xl font-bold text-white">Mock interview session</h1>
         </div>
-        {question?.mode && (
-          <span className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-400">
-            {question.mode === "ollama" ? `Local AI · ${question.model}` : "Fallback engine"}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs tabular-nums text-slate-300">
+            <Clock3 className="h-3.5 w-3.5" /> {timerLabel}
           </span>
-        )}
+          {question?.mode && (
+            <span className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-400">
+              {question.mode === "ollama" ? `Local AI · ${question.model}` : "Fallback engine"}
+            </span>
+          )}
+        </div>
       </div>
 
       {error && <div className="mb-5 rounded-xl border border-red-900/60 bg-red-950/30 p-4 text-sm text-red-200">{error}</div>}
@@ -251,22 +298,23 @@ export function InterviewSession({ setup, onExit }: Props) {
                 <span className="rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300">{question.category}</span>
                 <span className="text-xs text-slate-500">{question.difficulty}</span>
               </div>
-              <h2 className="mt-6 text-2xl font-bold leading-9 text-white">{question.question}</h2>
+              {isFollowUp && <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-amber-300">Interviewer follow-up {followUpCount}/2</p>}
+              <h2 className="mt-2 text-2xl font-bold leading-9 text-white">{question.question}</h2>
               <div className="mt-5 flex flex-wrap gap-2">
                 <button className="btn-secondary" type="button" onClick={readQuestionAloud}>
                   {speaking ? <><VolumeX className="mr-2 h-4 w-4" /> Stop reading</> : <><Volume2 className="mr-2 h-4 w-4" /> Read question aloud</>}
                 </button>
               </div>
-              <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+              {!isFollowUp && <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Why this matters</p>
                 <p className="mt-2 text-sm leading-6 text-slate-300">{question.whyItMatters}</p>
               </div>
-              <div className="mt-4">
+              {!isFollowUp && <div className="mt-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">What a strong answer covers</p>
                 <ul className="mt-2 space-y-2 text-sm text-slate-300">
                   {question.whatGoodLooksLike.map((x, i) => <li key={i}>• {x}</li>)}
                 </ul>
-              </div>
+              </div>}
             </section>
 
             <section className="card p-5">
@@ -337,7 +385,14 @@ export function InterviewSession({ setup, onExit }: Props) {
             </button>
 
             {evaluation && (
-              <button className="btn-secondary mt-3 w-full" onClick={loadQuestion}>Next question</button>
+              <div className="mt-3 grid gap-2">
+                {followUpCount < 2 && evaluation.followUpQuestion?.trim() && (
+                  <button className="btn-secondary w-full" onClick={askFollowUp}>
+                    <MessageCircleQuestion className="mr-2 inline h-4 w-4" /> Ask follow-up aloud
+                  </button>
+                )}
+                <button className="btn-secondary w-full" onClick={loadQuestion}>Next question</button>
+              </div>
             )}
           </div>
         </div>

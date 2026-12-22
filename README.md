@@ -87,3 +87,16 @@ Arpita Sharma, Aseel Ibrahim, Sariga Nair. Supervisor: Ms. Arul.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+## Voice and camera interview practice
+
+The interview session includes optional browser-native practice controls:
+
+- **Voice answers:** use the browser's speech-recognition interface to dictate an answer into the existing response editor. The transcript can be edited before evaluation.
+- **Question playback:** use speech synthesis to hear the current interview question.
+- **Camera practice:** enable a live, local camera preview and capture a still frame for personal review.
+- **Privacy by design:** camera video and captured frames are not sent to the application API or included in answer evaluation. The camera is requested without an audio track. Microphone speech recognition depends on browser support and its speech-recognition service; review your browser's permissions and privacy settings.
+- **Compatibility:** microphone dictation requires a browser that supports the Web Speech recognition API (commonly Chrome/Edge). Camera access requires a supported browser and a secure context such as HTTPS or localhost. Manual text answers remain available when voice features are unsupported or permission is denied.
+
+These controls are optional. They do not claim to score eye contact, facial expressions, body language or vocal confidence.

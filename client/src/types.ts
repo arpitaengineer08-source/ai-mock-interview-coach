@@ -40,3 +40,15 @@ export type Project = {
   techStack: string[];
   resumeImpact: string;
 };
+
+export type PerformanceRecord = {
+  id: string;
+  createdAt: string;
+  role: string;
+  category: string;
+  question: string;
+  overallScore: number;
+  technicalScore: number;
+  problemSolvingScore: number;
+  communicationScore: number;
+};

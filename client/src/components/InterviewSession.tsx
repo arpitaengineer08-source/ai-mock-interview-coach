@@ -308,7 +308,7 @@ export function InterviewSession({ setup, onExit }: Props) {
               {!isFollowUp && <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Why this matters</p>
                 <p className="mt-2 text-sm leading-6 text-slate-300">{question.whyItMatters}</p>
-              </div>
+              </div>}
               {!isFollowUp && <div className="mt-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">What a strong answer covers</p>
                 <ul className="mt-2 space-y-2 text-sm text-slate-300">

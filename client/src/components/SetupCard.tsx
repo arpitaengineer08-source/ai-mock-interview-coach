@@ -1,8 +1,8 @@
 import type { Setup } from "../types";
 
-const roles = ["Software Engineer", "Backend Engineer", "Frontend Engineer", "AI/ML Engineer", "Full-Stack Engineer"];
+const roles = ["Software Engineer", "Backend Engineer", "Frontend Engineer", "AI/ML Engineer", "Full-Stack Engineer", "Data Analyst", "Business Analyst", "BI Analyst"];
 const experiences = ["Fresher", "0–2 years", "2–4 years"];
-const focuses = ["DSA", "System Design", "Backend", "Frontend", "AI Agents", "RAG", "Databases", "Behavioral"];
+const focuses = ["DSA", "System Design", "Backend", "Frontend", "AI Agents", "RAG", "Databases", "SQL", "Python & Pandas", "Excel", "Power BI", "Statistics", "EDA", "Behavioral"];
 
 type Props = {
   setup: Setup;

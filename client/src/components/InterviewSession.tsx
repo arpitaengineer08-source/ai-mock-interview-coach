@@ -10,6 +10,7 @@ import { ScoreCard } from "./ScoreCard";
 type Props = {
   setup: Setup;
   onExit: () => void;
+  onEvaluation: (record: Omit<import("../types").PerformanceRecord, "id" | "createdAt">) => void;
 };
 
 type SpeechAlternativeLike = { transcript: string };
@@ -34,7 +35,7 @@ type SpeechWindow = Window & {
   webkitSpeechRecognition?: SpeechRecognitionConstructor;
 };
 
-export function InterviewSession({ setup, onExit }: Props) {
+export function InterviewSession({ setup, onExit, onEvaluation }: Props) {
   const [question, setQuestion] = useState<Question | null>(null);
   const [answer, setAnswer] = useState("");
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
@@ -248,7 +249,17 @@ export function InterviewSession({ setup, onExit }: Props) {
     setSubmitting(true);
     setError("");
     try {
-      setEvaluation(await api.evaluate(setup, question.question, answer));
+      const result = await api.evaluate(setup, question.question, answer);
+      setEvaluation(result);
+      onEvaluation({
+        role: setup.role,
+        category: question.category,
+        question: question.question,
+        overallScore: result.overallScore,
+        technicalScore: result.technicalScore,
+        problemSolvingScore: result.problemSolvingScore,
+        communicationScore: result.communicationScore
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not evaluate answer");
     } finally {

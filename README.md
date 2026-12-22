@@ -100,3 +100,12 @@ The interview session includes optional browser-native practice controls:
 - **Compatibility:** microphone dictation requires a browser that supports the Web Speech recognition API (commonly Chrome/Edge). Camera access requires a supported browser and a secure context such as HTTPS or localhost. Manual text answers remain available when voice features are unsupported or permission is denied.
 
 These controls are optional. They do not claim to score eye contact, facial expressions, body language or vocal confidence.
+
+
+## Adaptive follow-ups and session timer
+
+- Displays an elapsed session timer while an interview is in progress.
+- After an answer is evaluated, the candidate can choose to ask the generated follow-up question.
+- Follow-up questions are spoken using browser speech synthesis and can be answered through the same text or voice-dictation workflow.
+- Supports up to two follow-up rounds per main question; selecting the next main question resets the follow-up count.
+- Follow-ups are optional and are not automatically asked.

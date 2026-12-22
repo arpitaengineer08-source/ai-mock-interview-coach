@@ -4,7 +4,7 @@ import { ConnectionBanner } from "./components/ConnectionBanner";
 import { Dashboard } from "./components/Dashboard";
 import { InterviewSession } from "./components/InterviewSession";
 import { ProjectsView } from "./components/ProjectsView";
-import type { Setup } from "./types";
+import type { PerformanceRecord, Setup } from "./types";
 
 type View = "dashboard" | "interview" | "projects";
 
@@ -19,6 +19,21 @@ export default function App() {
   const [view, setView] = useState<View>("dashboard");
   const [setup, setSetup] = useState<Setup>(initialSetup);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [history, setHistory] = useState<PerformanceRecord[]>(() => {
+    try {
+      const saved = window.localStorage.getItem("interviewos-performance-v1");
+      return saved ? (JSON.parse(saved) as PerformanceRecord[]) : [];
+    } catch { return []; }
+  });
+
+  function saveEvaluation(record: Omit<PerformanceRecord, "id" | "createdAt">) {
+    const next: PerformanceRecord = { ...record, id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, createdAt: new Date().toISOString() };
+    setHistory((current) => {
+      const updated = [next, ...current].slice(0, 100);
+      try { window.localStorage.setItem("interviewos-performance-v1", JSON.stringify(updated)); } catch { /* Storage may be unavailable; keep in-memory history. */ }
+      return updated;
+    });
+  }
 
   return (
     <div className="min-h-screen">
@@ -62,10 +77,12 @@ export default function App() {
             setSetup={setSetup}
             onStart={() => setView("interview")}
             onProjects={() => setView("projects")}
+            history={history}
+            onClearHistory={() => { setHistory([]); try { window.localStorage.removeItem("interviewos-performance-v1"); } catch { /* ignore unavailable storage */ } }}
           />
         )}
 
-        {view === "interview" && <InterviewSession setup={setup} onExit={() => setView("dashboard")} />}
+        {view === "interview" && <InterviewSession setup={setup} onExit={() => setView("dashboard")} onEvaluation={saveEvaluation} />}
 
         {view === "projects" && <ProjectsView setup={setup} onExit={() => setView("dashboard")} />}
       </main>

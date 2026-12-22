@@ -406,6 +406,93 @@ export const QUESTIONS = [
     outline: ["Define a transaction with a bank-transfer example.", "Explain A, C, I, D one by one.", "Isolation levels: read uncommitted, read committed, repeatable read, serializable.", "Anomalies each level prevents: dirty, non-repeatable, phantom reads.", "Implementation (locks, MVCC) and the performance trade-off; contrast with NoSQL/BASE."]
   },
 
+  /* ------------------------- DATA ANALYTICS ------------------------- */
+  {
+    question: "Given an orders table, write a SQL query to find the top 3 products by revenue in each category. Explain how you would handle ties and NULL values.",
+    category: "Data Analytics / SQL", difficulty: "Medium", tags: ["analytics", "backend"],
+    whyItMatters: "Tests practical SQL, aggregation and window-function skills used in analyst interviews.",
+    whatGoodLooksLike: ["Joins order items to products and categories when needed", "Aggregates revenue with GROUP BY", "Uses ROW_NUMBER, RANK or DENSE_RANK with a clear tie rule", "Handles NULLs and validates the result"],
+    followUp: "How would you optimise this query on a table containing tens of millions of order rows?",
+    concepts: [
+      k("revenue calculation", /revenue|amount|price\s*\*|quantity\s*\*|sum\s*\(/i, "Define revenue explicitly, for example SUM(quantity * unit_price).", 1.5),
+      k("joins and relationships", /join|foreign key|product_id|category_id|orders?/i, "Explain the joins and keys that connect order items to products and categories."),
+      k("aggregation", /group by|aggregate|sum\s*\(/i, "Aggregate revenue at the product and category level.", 1.5),
+      k("window ranking", /row_number|rank\s*\(|dense_rank|partition by|over\s*\(/i, "Use a window function partitioned by category to rank products.", 2),
+      k("tie handling", /dense_rank|rank\s*\(|ties|tie-break|row_number/i, "Choose whether ties should share a rank or be broken deterministically."),
+      k("NULL handling", /null|coalesce|is null|ifnull/i, "State how NULL prices or quantities are handled (exclude, flag or COALESCE based on business rules)."),
+      k("performance and validation", /index|explain|query plan|filter|validate|reconcile|test/i, "Validate totals and inspect the query plan; consider indexes and early filtering.")
+    ],
+    outline: ["Clarify the revenue definition and the source tables/keys.", "Join order items to product and category dimensions.", "Aggregate revenue by category and product.", "Rank products within each category using RANK/DENSE_RANK or ROW_NUMBER.", "Filter to the top three and explain tie behaviour.", "Handle NULLs explicitly and validate totals; inspect the execution plan."]
+  },
+  {
+    question: "You receive a messy CSV containing dates, duplicate customer records, missing values and inconsistent category labels. How would you clean and validate it using Python and pandas?",
+    category: "Data Analytics / Python & Pandas", difficulty: "Easy", tags: ["analytics"],
+    whyItMatters: "Data cleaning is a daily analyst task and tests whether you can make a dataset reliable before analysis.",
+    whatGoodLooksLike: ["Profiles the raw data before changing it", "Standardises types, labels and missing values", "Investigates duplicates instead of blindly dropping them", "Adds validation checks and documents assumptions"],
+    followUp: "How would you prove that your cleaning steps did not remove valid business records?",
+    concepts: [
+      k("initial profiling", /head\s*\(|info\s*\(|describe\s*\(|shape|dtypes|value_counts|profile/i, "Inspect shape, dtypes, summary statistics and category frequencies before cleaning.", 1.5),
+      k("type and date conversion", /to_datetime|datetime|parse dates|date format|astype|to_numeric/i, "Parse dates and numeric columns with explicit error handling."),
+      k("missing-value strategy", /missing|na\b|nan|isna|fillna|imput|dropna|null/i, "Measure missingness and justify whether to impute, flag or remove each field."),
+      k("duplicate investigation", /duplicat|drop_duplicates|primary key|unique key|dedup/i, "Identify duplicate keys and decide which record to retain using business rules.", 1.5),
+      k("category standardisation", /strip|lower|upper|replace|mapping|map\s*\(|normalis|standardis|inconsistent label/i, "Standardise whitespace, casing and category aliases with a controlled mapping."),
+      k("validation checks", /assert|schema|constraint|range check|row count|reconcil|before and after|validation/i, "Add schema, range, uniqueness and before/after row-count checks.", 1.5),
+      k("reproducibility", /pipeline|function|document|log|version|raw copy|audit/i, "Keep raw data unchanged and make cleaning steps reproducible and documented.")
+    ],
+    outline: ["Preserve the raw file and profile columns, types, nulls, ranges and duplicates.", "Parse dates/numbers and standardise text/category labels.", "Investigate duplicate business keys before choosing a deduplication rule.", "Treat missing values according to field meaning and missingness patterns.", "Validate schema, ranges, uniqueness and row-count/reconciliation changes.", "Package the steps in a reproducible pipeline and document assumptions."]
+  },
+  {
+    question: "A business reports that monthly revenue has dropped by 18%. How would you investigate the cause and communicate your findings?",
+    category: "Data Analytics / Exploratory Analysis", difficulty: "Medium", tags: ["analytics"],
+    whyItMatters: "Analysts are expected to turn an ambiguous business concern into a structured, evidence-backed investigation.",
+    whatGoodLooksLike: ["Confirms the metric definition and comparison period", "Segments the change by product, region and customer cohort", "Checks data quality, seasonality and mix effects", "Separates correlation from causation and recommends next steps"],
+    followUp: "What additional data would you request before recommending a business action?",
+    concepts: [
+      k("metric definition and validation", /definition|net revenue|gross revenue|refund|discount|reconcil|data quality|pipeline/i, "Confirm the revenue definition and validate freshness, completeness and reconciliation."),
+      k("comparison baseline", /month[- ]over[- ]month|year[- ]over[- ]year|same period|baseline|seasonal|seasonality|cohort/i, "Compare with a suitable baseline and account for seasonality and calendar effects.", 1.5),
+      k("segmentation", /segment|product|category|region|channel|customer|cohort|geograph/i, "Break the movement down by product, region, channel and customer cohort.", 1.5),
+      k("decomposition", /volume|price|mix|basket|conversion|retention|churn|orders|average order value|aov/i, "Decompose revenue into drivers such as volume, price, mix, conversion and retention."),
+      k("hypothesis testing", /hypothes|test|control group|significan|confidence interval|experiment|causal/i, "Form hypotheses and test them; avoid treating correlation as proof of cause."),
+      k("visualisation and communication", /dashboard|chart|waterfall|trend|visual|stakeholder|executive summary/i, "Communicate the trend and driver contribution with clear visuals and a concise summary."),
+      k("recommendation and monitoring", /recommend|action|next step|monitor|track|owner|impact/i, "Recommend an actionable next step and define how its impact will be monitored.")
+    ],
+    outline: ["Confirm the metric, data freshness and exact comparison window.", "Compare against month-over-month, year-over-year and seasonally appropriate baselines.", "Segment revenue by product, geography, channel and customer cohort.", "Decompose the decline into order volume, price, mix, conversion and retention drivers.", "Test plausible hypotheses and distinguish correlation from causation.", "Present the main drivers, confidence/limitations, recommendations and monitoring metrics."]
+  },
+  {
+    question: "How would you design an executive Power BI dashboard for sales performance? Which KPIs, data model and visualisations would you choose?",
+    category: "Data Analytics / Power BI & BI Design", difficulty: "Medium", tags: ["analytics"],
+    whyItMatters: "Tests whether you can build decision-support reporting rather than simply place charts on a page.",
+    whatGoodLooksLike: ["Clarifies audience and decisions first", "Defines meaningful KPIs and time comparisons", "Uses a star schema and explicit measures", "Chooses readable visuals with filters and drill-downs"],
+    followUp: "A stakeholder says the dashboard total does not match the finance report. How would you debug it?",
+    concepts: [
+      k("audience and decisions", /stakeholder|executive|decision|audience|business question|requirement/i, "Start with the decisions the dashboard should support and the audience."),
+      k("KPI definitions", /revenue|profit|margin|target|variance|growth|conversion|orders|average order value|aov/i, "Define KPIs such as revenue, gross margin, target variance and growth.", 1.5),
+      k("star schema", /star schema|fact table|dimension table|dim_date|dim_product|dim_customer|relationship/i, "Use a fact table with conformed dimensions such as date, product, customer and region.", 1.5),
+      k("DAX measures", /dax|measure|calculate\s*\(|sumx|dateadd|sameperiodlastyear|filter context/i, "Use explicit DAX measures and explain filter context/time intelligence.", 1.5),
+      k("visual selection", /line chart|bar chart|card|kpi|waterfall|matrix|map|trend|visual/i, "Match visuals to questions: cards for headline KPIs, lines for trends, bars for comparisons."),
+      k("interactions and usability", /slicer|drill[- ]?down|tooltip|cross[- ]filter|bookmark|accessibility|mobile/i, "Add purposeful slicers, drill-downs, tooltips and accessible layouts."),
+      k("reconciliation and performance", /reconcil|refresh|gateway|row level security|rls|performance|optimis|validate|finance/i, "Validate totals against trusted sources and cover refresh, RLS and performance.")
+    ],
+    outline: ["Clarify executive decisions, users, refresh cadence and metric definitions.", "Build a star schema with a sales fact and date/product/customer/region dimensions.", "Create explicit DAX measures for revenue, profit, margin, targets and period growth.", "Use KPI cards, trend lines, ranked bars and variance/waterfall views.", "Add controlled slicers, drill-through and role-based security where required.", "Reconcile against finance, test refresh and optimise model/visual performance."]
+  },
+  {
+    question: "You run an A/B test for a new checkout flow. How would you decide whether the new version improved conversion, and what could make the result misleading?",
+    category: "Data Analytics / Statistics & Experimentation", difficulty: "Hard", tags: ["analytics"],
+    whyItMatters: "Analysts need to distinguish a real product improvement from random variation and biased measurement.",
+    whatGoodLooksLike: ["Defines the unit, primary metric and guardrails", "Checks randomisation and sample-size assumptions", "Uses confidence intervals or a suitable statistical test", "Checks practical significance, multiple testing and experiment validity"],
+    followUp: "What would you do if conversion improved but average order value fell?",
+    concepts: [
+      k("hypothesis and metrics", /null hypothesis|alternative hypothesis|primary metric|conversion rate|guardrail|hypothes/i, "Define the null/alternative hypotheses, primary metric and guardrail metrics.", 1.5),
+      k("randomisation and unit", /randomi[sz]|control group|treatment group|assignment|user[- ]level|unit of analysis|sample ratio/i, "Explain random assignment and the unit of analysis; check sample-ratio mismatch."),
+      k("sample size and power", /sample size|power|minimum detectable effect|mde|significance level|alpha|duration/i, "Plan sample size, power, alpha and minimum detectable effect.", 1.5),
+      k("statistical inference", /p[- ]value|confidence interval|z[- ]test|chi[- ]square|statistical significance|standard error/i, "Use an appropriate test and report confidence intervals, not just a p-value.", 1.5),
+      k("validity threats", /multiple comparison|peeking|novelty|seasonality|sample[- ]ratio|contamination|selection bias|instrumentation/i, "Check peeking, multiple comparisons, novelty effects, contamination and instrumentation."),
+      k("practical significance", /practical significance|business impact|absolute lift|relative lift|revenue|average order value|aov|trade[- ]?off/i, "Assess business impact and guardrails, not statistical significance alone."),
+      k("decision and rollout", /rollout|ship|launch|replicate|segment|monitor|follow[- ]up/i, "Make a decision with uncertainty, rollout criteria and ongoing monitoring.")
+    ],
+    outline: ["Define the hypothesis, randomisation unit, primary conversion metric and guardrails.", "Estimate sample size, power, alpha and minimum detectable effect before launch.", "Run a clean randomised control/treatment experiment and verify instrumentation.", "Analyse the effect with a suitable test and confidence interval.", "Check validity threats, multiple testing and practical business significance.", "Decide to ship, iterate or stop; monitor downstream metrics such as revenue and AOV."]
+  },
+
   /* --------------------------- BEHAVIOURAL ------------------------ */
   {
     question: "Tell me about a challenging project you worked on. What was your role, what went wrong, and what did you learn?",

@@ -6,7 +6,8 @@ An AI-powered mock interview coach that asks role-specific questions, evaluates 
 
 ## Features
 
-- **Practice question bank:** 28 questions across DSA, backend, system design, AI/LLM, frontend, CS fundamentals and behavioural topics, with easy, medium and hard levels.
+- **Practice question bank:** role-aware questions across DSA, backend, system design, AI/LLM, frontend, CS fundamentals, behavioural topics and data analytics, with easy, medium and hard levels.
+- **Data Analyst interview track:** dedicated SQL/window-function, Python/pandas cleaning, business investigation, Power BI/star-schema/DAX and A/B testing questions, selectable through Data Analyst, Business Analyst or BI Analyst roles.
 - **No repeats:** questions rotate, and matching follows your role, focus areas and difficulty.
 - **Structured evaluation:** overall, technical, problem-solving and communication scores (0-10), strengths, improvements, missed points, a better-answer outline, a mentor note and a follow-up question.
 - **Question-aware scoring (fallback mode):** every question has its own concepts. DSA answers are checked for approach, complexity and edge cases, behavioural answers for STAR structure, design answers for architecture, trade-offs and failure handling. "I don't know" scores 0-1.
